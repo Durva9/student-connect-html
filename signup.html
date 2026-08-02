@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Sign Up - StudentConnect</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <style>
+    body { display:flex; align-items:center; justify-content:center; min-height:100vh; padding:1rem; }
+    .signup-card { width:100%; max-width:420px; padding:2rem; }
+    .form-group { margin-bottom:1rem; }
+    .form-group label { display:block; font-size:0.875rem; font-weight:500; margin-bottom:0.25rem; }
+    .pw-wrap { position:relative; }
+    .pw-toggle { position:absolute; right:0.75rem; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; opacity:0.5; }
+    .pw-toggle:hover { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="glass-card signup-card animate-fade-in">
+    <h1 class="text-2xl font-bold text-center mb-2 text-primary">Join StudentConnect</h1>
+    <p class="text-sm text-center opacity-60 mb-4">Create your account to get started</p>
+    <form id="signupForm" class="space-y-4">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input class="glass-input" type="text" id="name" placeholder="John Doe"/>
+        <div class="error-text" id="nameErr"></div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input class="glass-input" type="email" id="email" placeholder="you@kjsit.edu.in"/>
+        <div class="error-text" id="emailErr"></div>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="pw-wrap">
+          <input class="glass-input" type="password" id="password" placeholder="••••••••" style="padding-right:2.5rem;"/>
+          <button type="button" class="pw-toggle" onclick="togglePw('password','icon1')"><i class="fas fa-eye" id="icon1"></i></button>
+        </div>
+        <div class="error-text" id="pwErr"></div>
+      </div>
+      <div class="form-group">
+        <label>Confirm Password</label>
+        <input class="glass-input" type="password" id="confirm" placeholder="••••••••"/>
+        <div class="error-text" id="confirmErr"></div>
+      </div>
+      <button type="submit" class="btn-primary w-full" style="padding:0.75rem;"><i class="fas fa-user-plus"></i> Create Account</button>
+    </form>
+    <p class="text-sm text-center mt-4 opacity-60">
+      Already have an account? <a href="login.html" style="color:var(--color-primary);font-weight:600;">Log In</a>
+    </p>
+  </div>
+  <script src="js/store.js"></script>
+  <script>
+    function togglePw(id, iconId) {
+      const el = document.getElementById(id);
+      const ic = document.getElementById(iconId);
+      if (el.type === 'password') { el.type = 'text'; ic.className = 'fas fa-eye-slash'; }
+      else { el.type = 'password'; ic.className = 'fas fa-eye'; }
+    }
+
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      let valid = true;
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const pw = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      document.getElementById('nameErr').textContent = '';
+      document.getElementById('emailErr').textContent = '';
+      document.getElementById('pwErr').textContent = '';
+      document.getElementById('confirmErr').textContent = '';
+
+      if (!name) { document.getElementById('nameErr').textContent = 'Name is required'; valid = false; }
+      if (!email.includes('@')) { document.getElementById('emailErr').textContent = 'Valid email is required'; valid = false; }
+      if (pw.length < 6) { document.getElementById('pwErr').textContent = 'Min 6 characters'; valid = false; }
+      if (pw !== confirm) { document.getElementById('confirmErr').textContent = 'Passwords do not match'; valid = false; }
+
+      if (valid) {
+        (async () => {
+          try {
+            const resp = await scSignup({ full_name: name, email, password: pw });
+            scSetSession(resp);
+            window.location.href = 'create-profile.html';
+          } catch (e) {
+            const msg = e?.message || 'Signup failed';
+            if ((e && e.status) === 409) {
+              document.getElementById('emailErr').textContent = msg;
+            } else {
+              document.getElementById('pwErr').textContent = msg;
+            }
+          }
+        })();
+      }
+    });
+  </script>
+</body>
+</html>

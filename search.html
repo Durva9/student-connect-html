@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Search – StudentConnect</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{--primary:#0c45f1;--primary-hover:#2b80ff;--success:#10b981;--glass:rgba(255,255,255,0.45);--glass-light:rgba(255,255,255,0.15);--border:rgba(255,255,255,0.25);--shadow:0 8px 32px rgba(31,38,135,0.1);--r:12px;--fg:hsl(215,25%,15%);--muted:hsl(215,15%,45%);}
+  body{font-family:'Poppins',Arial,sans-serif;background:linear-gradient(135deg,#7bc1ed,#bbd1f8) fixed;min-height:100vh;color:var(--fg);-webkit-font-smoothing:antialiased;}
+  .g{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);}
+  .page{padding:1rem 2rem;max-width:1280px;margin:0 auto;}
+  @media(max-width:768px){.page{padding:1rem;}}
+  /* Navbar */
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:0.75rem;margin-bottom:1.5rem;z-index:30;position:relative;}
+  .logo-btn{width:50px;height:50px;border-radius:50%;overflow:hidden;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.2s;}
+  .logo-btn:hover{transform:scale(1.05);}
+  .logo-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .nav-links{display:flex;align-items:center;gap:4px;}
+  .nav-a{display:inline-flex;align-items:center;gap:8px;padding:0.5rem 0.75rem;border-radius:8px;font-size:0.875rem;text-decoration:none;color:var(--fg);transition:all 0.2s;}
+  .nav-a:hover{background:rgba(255,255,255,0.2);color:var(--primary);}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .nav-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;text-decoration:none;transition:background 0.2s;}
+  .nav-icon:hover{background:rgba(255,255,255,0.2);}
+  @media(max-width:640px){.nav-links{display:none;}}
+  /* Sidebar */
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:40;}
+  .overlay.on{display:block;}
+  .sidebar{position:fixed;top:0;left:0;height:100%;width:250px;z-index:50;background:#fff;box-shadow:4px 0 24px rgba(0,0,0,0.12);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform 0.3s;}
+  .sidebar.on{transform:translateX(0);}
+  .sb-pro{padding:1rem;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:12px;}
+  .sb-av{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.875rem;font-weight:700;text-decoration:none;flex-shrink:0;}
+  .sb-nm{font-size:0.875rem;font-weight:600;color:#1f2937;text-decoration:none;}
+  .sb-nm:hover{text-decoration:underline;}
+  .sb-nav{flex:1;padding:0.75rem 0.5rem;overflow-y:auto;}
+  .sb-a{display:flex;align-items:center;gap:12px;padding:0.625rem 0.75rem;border-radius:8px;font-size:0.875rem;text-decoration:none;color:#374151;transition:all 0.2s;margin-bottom:2px;}
+  .sb-a:hover{background:#f3f4f6;}
+  .sb-a.active{background:var(--primary);color:#fff;font-weight:600;}
+  .sb-a i{width:20px;text-align:center;}
+  .sb-foot{border-top:1px solid #f3f4f6;padding:0.5rem;}
+  .sb-out{display:flex;align-items:center;gap:12px;padding:0.625rem 0.75rem;border-radius:8px;font-size:0.875rem;color:#ef4444;text-decoration:none;transition:background 0.2s;}
+  .sb-out:hover{background:#fef2f2;}
+  /* Inputs & Buttons */
+  .inp{background:rgba(255,255,255,0.5);border:1px solid var(--border);border-radius:8px;padding:0.75rem;width:100%;font-family:'Poppins',Arial,sans-serif;font-size:0.875rem;outline:none;color:var(--fg);transition:all 0.2s;}
+  .inp:focus{border-color:var(--primary);background:rgba(255,255,255,0.85);box-shadow:0 0 0 3px rgba(12,69,241,0.1);}
+  .inp::placeholder{color:var(--muted);}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:0.4rem 0.75rem;border-radius:8px;border:none;font-family:'Poppins',Arial,sans-serif;font-size:0.75rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+  .btn-s{background:rgba(255,255,255,0.3);color:var(--fg);border:1px solid var(--border);}
+  .btn-s:hover{background:rgba(255,255,255,0.55);}
+  /* Tags */
+  .tag-p{display:inline-flex;align-items:center;padding:0.15rem 0.55rem;border-radius:9999px;font-size:0.7rem;font-weight:500;background:rgba(12,69,241,0.1);color:var(--primary);}
+  /* Avatar */
+  .av{border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
+  /* Animations */
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .anim{animation:fadeIn 0.4s ease-out;}
+  /* Page specific */
+  .mw3{max-width:48rem;margin:0 auto;}
+  .search-bar{position:sticky;top:1rem;z-index:20;padding:1rem;margin-bottom:1.5rem;}
+  .search-inner{position:relative;}
+  .search-inner i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);opacity:0.4;}
+  .search-inner .inp{padding-left:2.5rem;font-size:0.9rem;}
+  .results{display:flex;flex-direction:column;gap:1rem;}
+  .person-card{display:flex;align-items:center;gap:1rem;padding:1.25rem;text-decoration:none;color:var(--fg);transition:background 0.2s;}
+  .person-card:hover{background:rgba(255,255,255,0.55);}
+  .person-info{flex:1;min-width:0;}
+  .person-name{font-weight:600;font-size:0.9rem;margin-bottom:2px;}
+  .person-meta{font-size:0.75rem;opacity:0.5;margin-bottom:6px;}
+  .person-tags{display:flex;flex-wrap:wrap;gap:4px;}
+  .empty-state{text-align:center;padding:4rem 1rem;opacity:0.45;}
+  .empty-state i{font-size:2.5rem;display:block;margin-bottom:1rem;}
+  .empty-state p{font-size:0.875rem;}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-pro"><a href="userviewprofile.html" class="sb-av">S</a><a href="userviewprofile.html" class="sb-nm">My Profile</a></div>
+  <nav class="sb-nav">
+    <a href="homepage.html" class="sb-a"><i class="fas fa-home"></i> Feed</a>
+    <a href="allposts.html" class="sb-a"><i class="fas fa-stream"></i> All Posts</a>
+    <a href="readblog.html" class="sb-a"><i class="fas fa-blog"></i> Blogs</a>
+    <a href="createpost.html" class="sb-a"><i class="fas fa-plus-circle"></i> Create Post</a>
+    <a href="filter.html" class="sb-a"><i class="fas fa-users"></i> Find Teammate</a>
+    <a href="settings.html" class="sb-a"><i class="fas fa-cog"></i> Settings</a>
+  </nav>
+  <div class="sb-foot"><a href="index.html" class="sb-out"><i class="fas fa-sign-out-alt"></i> Logout</a></div>
+</aside>
+
+<div class="page anim">
+  <nav class="navbar g">
+    <button class="logo-btn" onclick="openSidebar()">
+      <img src="assets/logo_2.jpg" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML+='<i class=\'fas fa-graduation-cap\' style=\'font-size:1.5rem;color:var(--primary)\'></i>'"/>
+    </button>
+    <div class="nav-links">
+      <a href="homepage.html" class="nav-a"><i class="fas fa-home"></i> Home</a>
+      <a href="allposts.html" class="nav-a"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="readblog.html" class="nav-a"><i class="fas fa-blog"></i> Blogs</a>
+    </div>
+    <div class="nav-right">
+      <a href="chatroom.html" class="nav-icon"><i class="fas fa-comment-dots"></i></a>
+    </div>
+  </nav>
+
+  <div class="mw3">
+    <div class="g search-bar">
+      <div class="search-inner">
+        <i class="fas fa-search"></i>
+        <input class="inp" id="q" placeholder="Search students, majors, interests..." oninput="filter()" autofocus/>
+      </div>
+      <div style="margin-top:0.75rem;">
+        <a href="filter.html" class="btn btn-s"><i class="fas fa-sliders-h"></i> Advanced Filter</a>
+      </div>
+    </div>
+
+    <div class="results" id="results"></div>
+    <div class="empty-state" id="empty" style="display:none;">
+      <i class="fas fa-user-slash"></i>
+      <p id="emptyMsg">No students found.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SC={get(k){try{return JSON.parse(localStorage.getItem('sc_'+k))||[];}catch{return[];}},getOne(k){try{return JSON.parse(localStorage.getItem('sc_'+k));}catch{return null;}}};
+  function openSidebar(){document.getElementById('sidebar').classList.add('on');document.getElementById('overlay').classList.add('on');}
+  function closeSidebar(){document.getElementById('sidebar').classList.remove('on');document.getElementById('overlay').classList.remove('on');}
+
+  const people=[
+    {name:'Aarav Sharma',major:'Computer Engineering',year:'3rd Year',interests:['AI/ML','Web Dev']},
+    {name:'Sneha Gupta',major:'Information Technology',year:'2nd Year',interests:['Design','React']},
+    {name:'Raj Deshmukh',major:'AI & Data Science',year:'4th Year',interests:['Open Source','Python']},
+    {name:'Priya Patel',major:'Electronics & Telecom',year:'3rd Year',interests:['IoT','Embedded']},
+    {name:'Vikram Singh',major:'Computer Engineering',year:'1st Year',interests:['Gaming','C++']},
+    {name:'Meera Joshi',major:'Information Technology',year:'2nd Year',interests:['UI/UX','Figma']},
+    {name:'Arjun Nair',major:'AI & Data Science',year:'3rd Year',interests:['ML','Deep Learning']},
+  ];
+
+  function render(list){
+    const r=document.getElementById('results'),e=document.getElementById('empty');
+    const q=document.getElementById('q').value.trim();
+    if(!list.length){r.innerHTML='';e.style.display='block';document.getElementById('emptyMsg').textContent=q?`No students found matching "${q}"`:'No students found.';return;}
+    e.style.display='none';
+    r.innerHTML=list.map(p=>`
+      <a href="publicviewprofile.html?name=${encodeURIComponent(p.name)}" class="g person-card">
+        <div class="av" style="width:52px;height:52px;font-size:0.9rem;">${p.name.split(' ').map(n=>n[0]).join('')}</div>
+        <div class="person-info">
+          <div class="person-name">${p.name}</div>
+          <div class="person-meta">${p.major} · ${p.year}</div>
+          <div class="person-tags">${p.interests.map(i=>`<span class="tag-p">${i}</span>`).join('')}</div>
+        </div>
+        <i class="fas fa-chevron-right" style="opacity:0.3;"></i>
+      </a>`).join('');
+  }
+
+  function filter(){
+    const q=document.getElementById('q').value.toLowerCase();
+    render(!q?people:people.filter(p=>p.name.toLowerCase().includes(q)||p.major.toLowerCase().includes(q)||p.interests.some(i=>i.toLowerCase().includes(q))));
+  }
+
+  render(people);
+</script>
+</body>
+</html>

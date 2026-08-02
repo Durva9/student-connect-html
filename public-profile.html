@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Profile – StudentConnect</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{--primary:#0c45f1;--primary-hover:#2b80ff;--success:#10b981;--glass:rgba(255,255,255,0.45);--border:rgba(255,255,255,0.25);--shadow:0 8px 32px rgba(31,38,135,0.1);--r:12px;--fg:hsl(215,25%,15%);--muted:hsl(215,15%,45%);}
+  body{font-family:'Poppins',Arial,sans-serif;background:linear-gradient(135deg,#7bc1ed,#bbd1f8) fixed;min-height:100vh;color:var(--fg);-webkit-font-smoothing:antialiased;}
+  .g{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);}
+  .page{padding:1rem 2rem;max-width:1280px;margin:0 auto;}
+  @media(max-width:768px){.page{padding:1rem;}}
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:0.75rem;margin-bottom:1.5rem;z-index:30;position:relative;}
+  .logo-btn{width:50px;height:50px;border-radius:50%;overflow:hidden;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.2s;}
+  .logo-btn:hover{transform:scale(1.05);}
+  .logo-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .nav-links{display:flex;align-items:center;gap:4px;}
+  .nav-a{display:inline-flex;align-items:center;gap:8px;padding:0.5rem 0.75rem;border-radius:8px;font-size:0.875rem;text-decoration:none;color:var(--fg);transition:all 0.2s;}
+  .nav-a:hover{background:rgba(255,255,255,0.2);color:var(--primary);}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .nav-search{display:flex;align-items:center;gap:8px;padding:0.5rem 1rem;min-width:180px;opacity:0.65;font-size:0.875rem;text-decoration:none;color:var(--fg);}
+  .nav-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;text-decoration:none;}
+  .nav-icon:hover{background:rgba(255,255,255,0.2);}
+  @media(max-width:640px){.nav-links,.nav-search{display:none;}}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:40;}
+  .overlay.on{display:block;}
+  .sidebar{position:fixed;top:0;left:0;height:100%;width:250px;z-index:50;background:#fff;box-shadow:4px 0 24px rgba(0,0,0,0.12);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform 0.3s;}
+  .sidebar.on{transform:translateX(0);}
+  .sb-pro{padding:1rem;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:12px;}
+  .sb-av{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.875rem;font-weight:700;text-decoration:none;flex-shrink:0;}
+  .sb-nm{font-size:0.875rem;font-weight:600;color:#1f2937;text-decoration:none;}
+  .sb-a{display:flex;align-items:center;gap:12px;padding:0.625rem 0.75rem;border-radius:8px;font-size:0.875rem;text-decoration:none;color:#374151;transition:all 0.2s;margin-bottom:2px;}
+  .sb-a:hover{background:#f3f4f6;}
+  .sb-a i{width:20px;text-align:center;}
+  .sb-nav{flex:1;padding:0.75rem 0.5rem;}
+  .sb-foot{border-top:1px solid #f3f4f6;padding:0.5rem;}
+  .sb-out{display:flex;align-items:center;gap:12px;padding:0.625rem 0.75rem;border-radius:8px;font-size:0.875rem;color:#ef4444;text-decoration:none;}
+  .sb-out:hover{background:#fef2f2;}
+  .inp{background:rgba(255,255,255,0.5);border:1px solid var(--border);border-radius:8px;padding:0.75rem;width:100%;font-family:'Poppins',Arial,sans-serif;font-size:0.875rem;outline:none;color:var(--fg);transition:all 0.2s;resize:vertical;}
+  .inp:focus{border-color:var(--primary);background:rgba(255,255,255,0.85);box-shadow:0 0 0 3px rgba(12,69,241,0.1);}
+  .inp::placeholder{color:var(--muted);}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:0.55rem 1.1rem;border-radius:9999px;border:none;font-family:'Poppins',Arial,sans-serif;font-size:0.875rem;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+  .btn-p{background:var(--primary);color:#fff;}
+  .btn-p:hover{background:var(--primary-hover);transform:translateY(-1px);}
+  .btn-s{background:rgba(255,255,255,0.3);color:var(--fg);border:1px solid var(--border);}
+  .btn-s:hover{background:rgba(255,255,255,0.55);}
+  .btn-o{background:transparent;color:var(--fg);border:1px solid currentColor;opacity:0.7;}
+  .btn-o:hover{opacity:1;}
+  .tag-p{display:inline-flex;align-items:center;padding:0.2rem 0.65rem;border-radius:9999px;font-size:0.75rem;font-weight:500;background:rgba(12,69,241,0.1);color:var(--primary);}
+  .tag-s{display:inline-flex;align-items:center;padding:0.2rem 0.65rem;border-radius:9999px;font-size:0.75rem;font-weight:500;background:rgba(16,185,129,0.1);color:var(--success);}
+  .av{border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;}
+  /* Modal */
+  .modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:center;justify-content:center;padding:1rem;}
+  .modal-ov.on{display:flex;}
+  .modal{background:var(--glass);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r);padding:1.5rem;width:100%;max-width:380px;box-shadow:var(--shadow);}
+  .modal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;}
+  .modal-x{background:none;border:none;cursor:pointer;opacity:0.6;font-size:1rem;color:var(--fg);}
+  .toast{position:fixed;top:1rem;right:1rem;z-index:100;padding:0.875rem 1.25rem;border-radius:var(--r);display:flex;align-items:center;gap:10px;background:rgba(16,185,129,0.9);color:#fff;font-size:0.875rem;font-weight:500;animation:slideIn 0.3s;box-shadow:var(--shadow);}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes slideIn{from{transform:translateX(110%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  .anim{animation:fadeIn 0.4s ease-out;}
+  .mw3{max-width:48rem;margin:0 auto;}
+  .space>*+*{margin-top:1.5rem;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+  @media(max-width:640px){.grid2{grid-template-columns:1fr;}}
+  .wrap{display:flex;flex-wrap:wrap;gap:0.5rem;}
+  /* Profile header */
+  .profile-hd{padding:2rem;text-align:center;}
+  .big-av{width:96px;height:96px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;margin:0 auto 1rem;overflow:hidden;}
+  .big-av img{width:100%;height:100%;object-fit:cover;}
+  .stat-btn{background:none;border:none;cursor:pointer;text-align:center;padding:0.25rem 0.75rem;}
+  .stat-btn:hover{opacity:0.8;}
+  .stat-num{font-size:1.25rem;font-weight:700;display:block;}
+  .stat-lbl{font-size:0.75rem;opacity:0.6;}
+  .actions{display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:center;margin-top:1rem;}
+  .social-links{display:flex;gap:1rem;justify-content:center;margin-top:1rem;}
+  .social-links a{font-size:1.25rem;opacity:0.6;color:var(--fg);text-decoration:none;transition:opacity 0.2s;}
+  .social-links a:hover{opacity:1;}
+  /* Content items */
+  .content-item{display:block;padding:0.75rem;border-radius:8px;text-decoration:none;color:inherit;transition:background 0.2s;margin-bottom:0.5rem;}
+  .content-item:hover{background:rgba(255,255,255,0.2);}
+  /* Teammate form */
+  .teammate-form{margin-top:1rem;max-width:28rem;margin-left:auto;margin-right:auto;}
+  /* Modal user link */
+  .modal-user{display:flex;align-items:center;gap:12px;padding:0.5rem;border-radius:8px;text-decoration:none;color:inherit;transition:background 0.2s;margin-bottom:4px;}
+  .modal-user:hover{background:rgba(255,255,255,0.15);}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-pro"><a href="userviewprofile.html" class="sb-av">S</a><a href="userviewprofile.html" class="sb-nm">My Profile</a></div>
+  <nav class="sb-nav">
+    <a href="homepage.html" class="sb-a"><i class="fas fa-home"></i> Feed</a>
+    <a href="allposts.html" class="sb-a"><i class="fas fa-stream"></i> All Posts</a>
+    <a href="readblog.html" class="sb-a"><i class="fas fa-blog"></i> Blogs</a>
+    <a href="createpost.html" class="sb-a"><i class="fas fa-plus-circle"></i> Create Post</a>
+    <a href="filter.html" class="sb-a"><i class="fas fa-users"></i> Find Teammate</a>
+    <a href="settings.html" class="sb-a"><i class="fas fa-cog"></i> Settings</a>
+  </nav>
+  <div class="sb-foot"><a href="index.html" class="sb-out"><i class="fas fa-sign-out-alt"></i> Logout</a></div>
+</aside>
+
+<!-- Followers Modal -->
+<div class="modal-ov" id="followersModal" onclick="closeModal('followersModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-hd"><h3 style="font-weight:700;">Followers</h3><button class="modal-x" onclick="closeModal('followersModal')"><i class="fas fa-times"></i></button></div>
+    <div id="followersList"><p style="font-size:0.875rem;opacity:0.5;">No followers yet.</p></div>
+  </div>
+</div>
+<!-- Following Modal -->
+<div class="modal-ov" id="followingModal" onclick="closeModal('followingModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-hd"><h3 style="font-weight:700;">Following</h3><button class="modal-x" onclick="closeModal('followingModal')"><i class="fas fa-times"></i></button></div>
+    <div id="followingList"><p style="font-size:0.875rem;opacity:0.5;">Not following anyone yet.</p></div>
+  </div>
+</div>
+
+<div class="page anim">
+  <nav class="navbar g">
+    <button class="logo-btn" onclick="openSidebar()">
+      <img src="assets/logo_2.jpg" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML+='<i class=\'fas fa-graduation-cap\' style=\'font-size:1.5rem;color:var(--primary)\'></i>'"/>
+    </button>
+    <div class="nav-links">
+      <a href="homepage.html" class="nav-a"><i class="fas fa-home"></i> Home</a>
+      <a href="allposts.html" class="nav-a"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="readblog.html" class="nav-a"><i class="fas fa-blog"></i> Blogs</a>
+    </div>
+    <div class="nav-right">
+      <a href="search.html" class="nav-search g"><i class="fas fa-search"></i> Search...</a>
+      <a href="chatroom.html" class="nav-icon"><i class="fas fa-comment-dots"></i></a>
+    </div>
+  </nav>
+
+  <div class="mw3 space">
+    <!-- Profile Header -->
+    <div class="g profile-hd">
+      <div class="big-av" id="bigAv"></div>
+      <h1 id="pName" style="font-size:1.5rem;font-weight:700;"></h1>
+      <p id="pMeta" style="font-size:0.875rem;opacity:0.6;margin-top:4px;"></p>
+      <p id="pBio" style="font-size:0.875rem;opacity:0.7;max-width:28rem;margin:0.5rem auto 0;line-height:1.7;"></p>
+      <!-- Stats -->
+      <div style="display:flex;gap:1rem;justify-content:center;margin-top:1rem;">
+        <button class="stat-btn" onclick="openModal('followersModal')"><span class="stat-num" id="follCount">0</span><span class="stat-lbl">Followers</span></button>
+        <button class="stat-btn" onclick="openModal('followingModal')"><span class="stat-num" id="follwCount">0</span><span class="stat-lbl">Following</span></button>
+      </div>
+      <!-- Action buttons -->
+      <div class="actions">
+        <button class="btn btn-p" id="followBtn" onclick="toggleFollow()"><i class="fas fa-user-plus"></i> Follow</button>
+        <a class="btn btn-s" id="msgBtn" href="chatroom.html"><i class="fas fa-comment"></i> Message</a>
+        <button class="btn btn-o" onclick="toggleTeammate()"><i class="fas fa-handshake"></i> Be My Teammate</button>
+      </div>
+      <!-- Teammate form -->
+      <div id="teammateForm" style="display:none;" class="teammate-form">
+        <textarea class="inp" id="teammateDesc" rows="3" placeholder="Describe the hackathon, project, or event..." style="margin-top:0.75rem;"></textarea>
+        <button class="btn btn-p" style="margin-top:0.5rem;font-size:0.8rem;" onclick="sendTeammate()">Send Request</button>
+      </div>
+      <!-- Social -->
+      <div class="social-links" id="socialLinks"></div>
+    </div>
+
+    <!-- Interests & Skills -->
+    <div class="grid2">
+      <div class="g" style="padding:1.5rem;">
+        <h3 style="font-weight:700;font-size:0.875rem;margin-bottom:0.75rem;">Interests</h3>
+        <div class="wrap" id="pInterests"></div>
+      </div>
+      <div class="g" style="padding:1.5rem;">
+        <h3 style="font-weight:700;font-size:0.875rem;margin-bottom:0.75rem;">Skills</h3>
+        <div class="wrap" id="pSkills"></div>
+      </div>
+    </div>
+
+    <!-- Posts -->
+    <div class="g" style="padding:1.5rem;">
+      <h3 style="font-weight:700;font-size:0.875rem;margin-bottom:1rem;" id="postsTitle">Posts</h3>
+      <div id="pPosts"><p style="font-size:0.875rem;opacity:0.5;">No posts yet.</p></div>
+    </div>
+
+    <!-- Blogs -->
+    <div class="g" style="padding:1.5rem;">
+      <h3 style="font-weight:700;font-size:0.875rem;margin-bottom:1rem;" id="blogsTitle">Blogs</h3>
+      <div id="pBlogs"><p style="font-size:0.875rem;opacity:0.5;">No blogs yet.</p></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SC={get(k){try{return JSON.parse(localStorage.getItem('sc_'+k))||[];}catch{return[];}},set(k,v){localStorage.setItem('sc_'+k,JSON.stringify(v));},getOne(k){try{return JSON.parse(localStorage.getItem('sc_'+k));}catch{return null;}}};
+  function openSidebar(){document.getElementById('sidebar').classList.add('on');document.getElementById('overlay').classList.add('on');}
+  function closeSidebar(){document.getElementById('sidebar').classList.remove('on');document.getElementById('overlay').classList.remove('on');}
+  function openModal(id){document.getElementById(id).classList.add('on');}
+  function closeModal(id){document.getElementById(id).classList.remove('on');}
+  function showToast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=`<i class="fas fa-check-circle"></i> ${msg}`;document.body.appendChild(t);setTimeout(()=>t.remove(),3000);}
+
+  const profileName=new URLSearchParams(location.search).get('name')||'Aarav Sharma';
+  let isFollowing=false;
+
+  const profile={name:profileName,major:'Computer Engineering',year:'3rd Year',bio:'Passionate about AI/ML and open source. Always looking for collaborators!',interests:['AI/ML','Web Development','Open Source','Robotics'],skills:['Python','TensorFlow','React','Node.js'],linkedin:'https://linkedin.com',github:'https://github.com'};
+
+  window.addEventListener('DOMContentLoaded',()=>{
+    // Avatar
+    document.getElementById('bigAv').textContent=profileName.split(' ').map(n=>n[0]).join('');
+    document.getElementById('pName').textContent=profile.name;
+    document.getElementById('pMeta').textContent=`${profile.major} · ${profile.year}`;
+    document.getElementById('pBio').textContent=profile.bio;
+    document.getElementById('postsTitle').textContent=`Posts by ${profile.name}`;
+    document.getElementById('blogsTitle').textContent=`Blogs by ${profile.name}`;
+    document.getElementById('msgBtn').href=`chatroom.html?user=${encodeURIComponent(profileName)}`;
+
+    // Stats
+    const followers=SC.get('followers_'+profileName);
+    const following=SC.get('following_'+profileName);
+    document.getElementById('follCount').textContent=followers.length;
+    document.getElementById('follwCount').textContent=following.length;
+
+    // Follow state
+    isFollowing=SC.get('following').includes(profileName);
+    updateFollowBtn();
+
+    // Social
+    const sl=document.getElementById('socialLinks');
+    if(profile.linkedin)sl.innerHTML+=`<a href="${profile.linkedin}" target="_blank"><i class="fab fa-linkedin"></i></a>`;
+    if(profile.github)sl.innerHTML+=`<a href="${profile.github}" target="_blank"><i class="fab fa-github"></i></a>`;
+
+    // Tags
+    document.getElementById('pInterests').innerHTML=profile.interests.map(i=>`<span class="tag-p">${i}</span>`).join('')||'<span style="font-size:0.875rem;opacity:0.5;">None added.</span>';
+    document.getElementById('pSkills').innerHTML=profile.skills.map(s=>`<span class="tag-s">${s}</span>`).join('')||'<span style="font-size:0.875rem;opacity:0.5;">None added.</span>';
+
+    // Posts
+    const posts=SC.get('posts').filter(p=>p.author===profileName);
+    if(posts.length)document.getElementById('pPosts').innerHTML=posts.map(p=>`
+      <a href="viewpost.html?id=${p.id}" class="content-item">
+        <p style="font-size:0.875rem;">${p.content.slice(0,120)}...</p>
+        <span style="font-size:0.75rem;opacity:0.5;">${p.date} · ${p.likes} likes</span>
+      </a>`).join('');
+
+    // Blogs
+    const blogs=SC.get('blogs').filter(b=>b.author===profileName);
+    if(blogs.length)document.getElementById('pBlogs').innerHTML=blogs.map(b=>`
+      <a href="read_blog.html?id=${b.id}" class="content-item">
+        <p style="font-size:0.875rem;font-weight:600;">${b.title}</p>
+        <span style="font-size:0.75rem;opacity:0.5;">${b.date} · ${b.readTime}</span>
+      </a>`).join('');
+
+    // Modals
+    if(followers.length)document.getElementById('followersList').innerHTML=followers.map(userLink).join('');
+    if(following.length)document.getElementById('followingList').innerHTML=following.map(userLink).join('');
+  });
+
+  function userLink(f){return `<a href="publicviewprofile.html?name=${encodeURIComponent(f)}" class="modal-user"><div class="av" style="width:32px;height:32px;font-size:0.75rem;">${f.split(' ').map(n=>n[0]).join('')}</div><span style="font-size:0.875rem;">${f}</span></a>`;}
+
+  function toggleFollow(){
+    let following=SC.get('following');
+    const me=SC.getOne('profile')?.name||'Student User';
+    if(isFollowing){
+      following=following.filter(f=>f!==profileName);
+      SC.set('followers_'+profileName,SC.get('followers_'+profileName).filter(f=>f!==me));
+    }else{
+      if(!following.includes(profileName))following.push(profileName);
+      const fl=SC.get('followers_'+profileName);
+      if(!fl.includes(me))fl.push(me);
+      SC.set('followers_'+profileName,fl);
+    }
+    SC.set('following',following);
+    isFollowing=!isFollowing;
+    updateFollowBtn();
+    document.getElementById('follCount').textContent=SC.get('followers_'+profileName).length;
+  }
+
+  function updateFollowBtn(){
+    const btn=document.getElementById('followBtn');
+    if(isFollowing){btn.innerHTML='<i class="fas fa-user-check"></i> Following';btn.style.background='rgba(255,255,255,0.3)';btn.style.color='var(--fg)';}
+    else{btn.innerHTML='<i class="fas fa-user-plus"></i> Follow';btn.style.background='var(--primary)';btn.style.color='#fff';}
+  }
+
+  function toggleTeammate(){
+    const f=document.getElementById('teammateForm');
+    f.style.display=f.style.display==='none'?'block':'none';
+  }
+
+  function sendTeammate(){
+    const desc=document.getElementById('teammateDesc').value.trim();
+    if(!desc)return;
+    const requests=SC.get('teammate_requests');
+    requests.push({id:Date.now(),from:SC.getOne('profile')?.name||'Student User',to:profileName,description:desc,date:new Date().toISOString()});
+    SC.set('teammate_requests',requests);
+    document.getElementById('teammateDesc').value='';
+    document.getElementById('teammateForm').style.display='none';
+    showToast('Teammate request sent!');
+  }
+</script>
+</body>
+</html>

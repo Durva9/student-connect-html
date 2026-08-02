@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Write Blog - StudentConnect</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+</head>
+<body>
+  <div id="navbarContainer"></div>
+  <div style="max-width:700px;margin:0 auto;padding:0 1.5rem 2rem;">
+    <div class="glass-card p-8">
+      <h1 class="text-2xl font-bold mb-6">Write a Blog</h1>
+      <form id="blogForm" class="space-y-4">
+        <div><label class="text-sm font-semibold" style="display:block;margin-bottom:4px;">Title</label>
+          <input class="glass-input" type="text" id="title" placeholder="Your blog title" required/></div>
+        <div><label class="text-sm font-semibold" style="display:block;margin-bottom:4px;">Category</label>
+          <select class="glass-input" id="category">
+            <option>Technology</option><option>Campus Life</option><option>Resources</option><option>Career</option><option>Other</option>
+          </select></div>
+        <div><label class="text-sm font-semibold" style="display:block;margin-bottom:4px;">Content</label>
+          <textarea class="glass-input" rows="12" id="content" placeholder="Write your blog..." required></textarea></div>
+        <button type="submit" class="btn-primary w-full" style="padding:0.75rem;"><i class="fas fa-paper-plane"></i> Publish Blog</button>
+      </form>
+    </div>
+  </div>
+  <script src="js/store.js"></script>
+  <script>
+    document.getElementById('navbarContainer').innerHTML = getNavbarHTML('blogs') + '</div>';
+    initSidebarAvatar();
+    document.getElementById('blogForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const title = document.getElementById('title').value.trim();
+      const content = document.getElementById('content').value.trim();
+      const category = document.getElementById('category').value;
+      if (!title || !content) return;
+      const profile = SC.getOne('profile');
+      const blogs = SC.get('blogs');
+      blogs.unshift({ id: Date.now(), title, content, author: profile?.name || 'Student User', date: new Date().toLocaleDateString('en-CA'), category, readTime: `${Math.max(1, Math.ceil(content.split(' ').length/200))} min` });
+      SC.set('blogs', blogs);
+      window.location.href = 'read-blog.html';
+    });
+  </script>
+</body>
+</html>

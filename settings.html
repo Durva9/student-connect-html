@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings – StudentConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-profile">
+    <a href="userviewprofile.html" class="sidebar-avatar">S</a>
+    <a href="userviewprofile.html" class="sidebar-name">My Profile</a>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="homepage.html" class="sidebar-link"><i class="fas fa-home"></i> Feed</a>
+    <a href="allposts.html" class="sidebar-link"><i class="fas fa-stream"></i> All Posts</a>
+    <a href="readblog.html" class="sidebar-link"><i class="fas fa-blog"></i> Blogs</a>
+    <a href="createpost.html" class="sidebar-link"><i class="fas fa-plus-circle"></i> Create Post</a>
+    <a href="filter.html" class="sidebar-link"><i class="fas fa-users"></i> Find Teammate</a>
+    <a href="settings.html" class="sidebar-link active"><i class="fas fa-cog"></i> Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html" class="sidebar-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</aside>
+
+<div class="page-container animate-fade-in">
+  <nav class="navbar glass-card">
+    <button class="navbar-logo" onclick="openSidebar()">
+      <img src="assets/logo_2.jpg" alt="Logo" onerror="this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\' style=\'font-size:1.5rem;color:var(--color-primary)\'></i>'" />
+    </button>
+    <div class="navbar-links">
+      <a href="homepage.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="allposts.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="readblog.html" class="nav-link"><i class="fas fa-blog"></i> Blogs</a>
+    </div>
+    <div class="navbar-right">
+      <a href="search.html" class="navbar-search glass-card"><i class="fas fa-search"></i> Search...</a>
+      <a href="chatroom.html" class="navbar-icon"><i class="fas fa-comment-dots"></i></a>
+    </div>
+  </nav>
+
+  <div class="max-w-2xl">
+    <div class="glass-card p-8">
+      <h1 style="font-size:1.5rem;font-weight:700;margin-bottom:1.5rem;">Settings</h1>
+      <div class="space-y-6">
+
+        <!-- Account -->
+        <section>
+          <h2 class="section-header">Account</h2>
+          <div class="space-y-4">
+            <div class="form-group">
+              <label class="form-label">Display Name</label>
+              <input class="glass-input" id="settingName" type="text" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input class="glass-input" id="settingEmail" type="email" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Preferences -->
+        <section>
+          <h2 class="section-header">Preferences</h2>
+          <label style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem;border-radius:8px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background=''">
+            <span class="text-sm">Email Notifications</span>
+            <input type="checkbox" id="notifCheck" style="width:20px;height:20px;accent-color:var(--color-primary);cursor:pointer;" />
+          </label>
+          <label style="display:flex;align-items:center;justify-content:space-between;padding:0.75rem;border-radius:8px;cursor:pointer;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background=''">
+            <span class="text-sm">Show Profile Publicly</span>
+            <input type="checkbox" id="publicCheck" checked style="width:20px;height:20px;accent-color:var(--color-primary);cursor:pointer;" />
+          </label>
+        </section>
+
+        <!-- Change Password -->
+        <section>
+          <h2 class="section-header">Change Password</h2>
+          <div class="space-y-4">
+            <div class="form-group">
+              <input class="glass-input" type="password" id="currentPw" placeholder="Current password" />
+            </div>
+            <div class="form-group">
+              <input class="glass-input" type="password" id="newPw" placeholder="New password" />
+            </div>
+            <div class="form-group">
+              <input class="glass-input" type="password" id="confirmPw" placeholder="Confirm new password" />
+            </div>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <div class="flex gap-3">
+          <button class="btn-primary" style="flex:1;" onclick="saveSettings()">
+            <i class="fas fa-save"></i> Save Changes
+          </button>
+          <button class="btn-secondary" onclick="discardSettings()">Cancel</button>
+        </div>
+
+        <!-- Danger Zone -->
+        <section style="padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.1);">
+          <h2 class="section-header" style="color:#ef4444;">Danger Zone</h2>
+          <button class="btn-danger" onclick="confirmDelete()">
+            <i class="fas fa-trash"></i> Delete Account
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-overlay" id="deleteModal" onclick="closeModal('deleteModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 style="font-weight:700;color:#ef4444;">Delete Account</h3>
+      <button class="modal-close" onclick="closeModal('deleteModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <p class="text-sm opacity-70 mb-4">This action cannot be undone. All your data will be permanently deleted.</p>
+    <div class="flex gap-3">
+      <button class="btn-primary" style="flex:1;background:#ef4444;" onclick="deleteAccount()">Yes, Delete</button>
+      <button class="btn-secondary" style="flex:1;" onclick="closeModal('deleteModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const profile = SC.getOne('profile') || {};
+    document.getElementById('settingName').value = profile.name || 'Student User';
+    document.getElementById('settingEmail').value = profile.email || 'student@kjsit.edu.in';
+    document.getElementById('notifCheck').checked = true;
+  });
+
+  function saveSettings() {
+    const name = document.getElementById('settingName').value.trim();
+    const email = document.getElementById('settingEmail').value.trim();
+    const newPw = document.getElementById('newPw').value;
+    const confirmPw = document.getElementById('confirmPw').value;
+
+    if (newPw && newPw !== confirmPw) { showToast('Passwords do not match!', 'error'); return; }
+    if (newPw && newPw.length < 6) { showToast('Password must be at least 6 characters.', 'error'); return; }
+
+    const profile = SC.getOne('profile') || {};
+    profile.name = name;
+    profile.email = email;
+    SC.setOne('profile', profile);
+    document.getElementById('currentPw').value = '';
+    document.getElementById('newPw').value = '';
+    document.getElementById('confirmPw').value = '';
+    showToast('Settings saved successfully!');
+  }
+
+  function discardSettings() {
+    const profile = SC.getOne('profile') || {};
+    document.getElementById('settingName').value = profile.name || 'Student User';
+    document.getElementById('settingEmail').value = profile.email || 'student@kjsit.edu.in';
+    showToast('Changes discarded.');
+  }
+
+  function confirmDelete() { openModal('deleteModal'); }
+
+  function deleteAccount() {
+    localStorage.clear();
+    showToast('Account deleted.');
+    setTimeout(() => window.location.href = 'index.html', 1200);
+  }
+</script>
+</body>
+</html>

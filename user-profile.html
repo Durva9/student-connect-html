@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile – StudentConnect</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-profile">
+    <a href="userviewprofile.html" class="sidebar-avatar" id="sidebarAvatar">S</a>
+    <a href="userviewprofile.html" class="sidebar-name">My Profile</a>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="homepage.html" class="sidebar-link"><i class="fas fa-home"></i> Feed</a>
+    <a href="allposts.html" class="sidebar-link"><i class="fas fa-stream"></i> All Posts</a>
+    <a href="readblog.html" class="sidebar-link"><i class="fas fa-blog"></i> Blogs</a>
+    <a href="createpost.html" class="sidebar-link"><i class="fas fa-plus-circle"></i> Create Post</a>
+    <a href="filter.html" class="sidebar-link"><i class="fas fa-users"></i> Find Teammate</a>
+    <a href="settings.html" class="sidebar-link"><i class="fas fa-cog"></i> Settings</a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="index.html" class="sidebar-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </div>
+</aside>
+
+<div class="page-container animate-fade-in">
+  <nav class="navbar glass-card">
+    <button class="navbar-logo" onclick="openSidebar()">
+      <img src="assets/logo_2.jpg" alt="Logo" onerror="this.parentElement.innerHTML='<i class=\'fas fa-graduation-cap\' style=\'font-size:1.5rem;color:var(--color-primary)\'></i>'" />
+    </button>
+    <div class="navbar-links">
+      <a href="homepage.html" class="nav-link"><i class="fas fa-home"></i> Home</a>
+      <a href="allposts.html" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="readblog.html" class="nav-link"><i class="fas fa-blog"></i> Blogs</a>
+    </div>
+    <div class="navbar-right">
+      <a href="search.html" class="navbar-search glass-card"><i class="fas fa-search"></i> Search...</a>
+      <a href="chatroom.html" class="navbar-icon"><i class="fas fa-comment-dots"></i></a>
+    </div>
+  </nav>
+
+  <div class="max-w-3xl space-y-6">
+    <!-- Profile Header -->
+    <div class="glass-card p-8 text-center">
+      <div id="profileAvatar" class="avatar" style="width:96px;height:96px;font-size:2rem;margin:0 auto 1rem;">
+        <i class="fas fa-user"></i>
+      </div>
+      <h1 id="profileName" style="font-size:1.5rem;font-weight:700;"></h1>
+      <p id="profileMeta" class="text-sm opacity-60 mt-2"></p>
+      <p id="profileBio" class="text-sm mt-2 opacity-70" style="max-width:28rem;margin:0.5rem auto 0;"></p>
+
+      <!-- Followers / Following -->
+      <div class="flex gap-4 justify-center mt-4">
+        <button onclick="openModal('followersModal')" style="background:none;border:none;cursor:pointer;text-align:center;">
+          <span id="followerCount" style="font-size:1.25rem;font-weight:700;display:block;">0</span>
+          <span class="text-xs opacity-60">Followers</span>
+        </button>
+        <button onclick="openModal('followingModal')" style="background:none;border:none;cursor:pointer;text-align:center;">
+          <span id="followingCount" style="font-size:1.25rem;font-weight:700;display:block;">0</span>
+          <span class="text-xs opacity-60">Following</span>
+        </button>
+      </div>
+
+      <div class="flex gap-3 justify-center mt-4 flex-wrap">
+        <a href="create-profile.html" class="btn-primary text-sm"><i class="fas fa-edit"></i> Edit Profile</a>
+        <a href="settings.html" class="btn-secondary text-sm"><i class="fas fa-cog"></i> Settings</a>
+      </div>
+
+      <div id="socialLinks" class="flex gap-4 justify-center mt-4"></div>
+    </div>
+
+    <!-- Interests & Skills -->
+    <div class="grid-2">
+      <div class="glass-card p-6">
+        <h3 style="font-weight:700;font-size:0.875rem;margin-bottom:0.75rem;">Interests</h3>
+        <div id="interestsList" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="glass-card p-6">
+        <h3 style="font-weight:700;font-size:0.875rem;margin-bottom:0.75rem;">Skills</h3>
+        <div id="skillsList" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+
+    <!-- Recent Posts -->
+    <div class="glass-card p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 style="font-weight:700;font-size:0.875rem;">Recent Posts</h3>
+        <a href="allposts.html" style="font-size:0.75rem;color:var(--color-primary);text-decoration:none;">View All</a>
+      </div>
+      <div id="recentPosts"><p class="text-sm opacity-50">No posts yet.</p></div>
+    </div>
+
+    <!-- Recent Blogs -->
+    <div class="glass-card p-6">
+      <div class="flex justify-between items-center mb-4">
+        <h3 style="font-weight:700;font-size:0.875rem;">Recent Blogs</h3>
+        <a href="readblog.html" style="font-size:0.75rem;color:var(--color-primary);text-decoration:none;">View All</a>
+      </div>
+      <div id="recentBlogs"><p class="text-sm opacity-50">No blogs yet.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Followers Modal -->
+<div class="modal-overlay" id="followersModal" onclick="closeModal('followersModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 style="font-weight:700;">Followers</h3>
+      <button class="modal-close" onclick="closeModal('followersModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="followersList"><p class="text-sm opacity-50">No followers yet.</p></div>
+  </div>
+</div>
+
+<!-- Following Modal -->
+<div class="modal-overlay" id="followingModal" onclick="closeModal('followingModal')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <h3 style="font-weight:700;">Following</h3>
+      <button class="modal-close" onclick="closeModal('followingModal')"><i class="fas fa-times"></i></button>
+    </div>
+    <div id="followingList"><p class="text-sm opacity-50">Not following anyone yet.</p></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    const profile = SC.getOne('profile') || { name: 'Student User', major: 'Computer Engineering', year: '1st Year', bio: '', interests: [], skills: [], linkedin: '', github: '', avatar: '' };
+
+    // Avatar
+    const av = document.getElementById('profileAvatar');
+    if (profile.avatar) av.innerHTML = `<img src="${profile.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;" />`;
+    else { av.innerHTML = ''; av.textContent = (profile.name||'S').split(' ').map(n=>n[0]).join(''); }
+
+    document.getElementById('profileName').textContent = profile.name || 'Student User';
+    document.getElementById('profileMeta').textContent = `${profile.major} · ${profile.year}`;
+    document.getElementById('profileBio').textContent = profile.bio || '';
+
+    // Followers / Following counts
+    const followers = SC.get('followers_' + (profile.name || 'Student User'));
+    const following = SC.get('following');
+    document.getElementById('followerCount').textContent = followers.length;
+    document.getElementById('followingCount').textContent = following.length;
+
+    // Social links
+    const sl = document.getElementById('socialLinks');
+    if (profile.linkedin) sl.innerHTML += `<a href="${profile.linkedin}" target="_blank" class="opacity-60" style="color:var(--foreground);font-size:1.25rem;"><i class="fab fa-linkedin"></i></a>`;
+    if (profile.github) sl.innerHTML += `<a href="${profile.github}" target="_blank" class="opacity-60" style="color:var(--foreground);font-size:1.25rem;"><i class="fab fa-github"></i></a>`;
+
+    // Tags
+    document.getElementById('interestsList').innerHTML = (profile.interests||[]).map(i=>`<span class="tag-primary">${i}</span>`).join('') || '<span class="text-sm opacity-50">None added.</span>';
+    document.getElementById('skillsList').innerHTML = (profile.skills||[]).map(s=>`<span class="tag-success">${s}</span>`).join('') || '<span class="text-sm opacity-50">None added.</span>';
+
+    // Posts
+    const posts = SC.get('posts').slice(0,3);
+    const postsEl = document.getElementById('recentPosts');
+    if (posts.length) postsEl.innerHTML = posts.map(p=>`
+      <a href="viewpost.html?id=${p.id}" style="display:block;padding:0.75rem;border-radius:8px;text-decoration:none;color:inherit;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='transparent'">
+        <p class="text-sm">${p.content.slice(0,100)}...</p>
+        <span class="text-xs opacity-50">${p.date} · ${p.likes} likes</span>
+      </a>`).join('');
+
+    // Blogs
+    const blogs = SC.get('blogs').slice(0,3);
+    const blogsEl = document.getElementById('recentBlogs');
+    if (blogs.length) blogsEl.innerHTML = blogs.map(b=>`
+      <a href="read_blog.html?id=${b.id}" style="display:block;padding:0.75rem;border-radius:8px;text-decoration:none;color:inherit;transition:background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='transparent'">
+        <p class="text-sm font-medium">${b.title}</p>
+        <span class="text-xs opacity-50">${b.date} · ${b.readTime}</span>
+      </a>`).join('');
+
+    // Followers modal list
+    const fl = document.getElementById('followersList');
+    if (followers.length) fl.innerHTML = followers.map(f=>`
+      <a href="publicviewprofile.html?name=${encodeURIComponent(f)}" style="display:flex;align-items:center;gap:12px;padding:0.5rem;border-radius:8px;text-decoration:none;color:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">
+        <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;">${f.split(' ').map(n=>n[0]).join('')}</div>
+        <span class="text-sm">${f}</span></a>`).join('');
+
+    // Following modal list
+    const fwl = document.getElementById('followingList');
+    if (following.length) fwl.innerHTML = following.map(f=>`
+      <a href="publicviewprofile.html?name=${encodeURIComponent(f)}" style="display:flex;align-items:center;gap:12px;padding:0.5rem;border-radius:8px;text-decoration:none;color:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.1)'" onmouseout="this.style.background='transparent'">
+        <div class="avatar" style="width:32px;height:32px;font-size:0.75rem;">${f.split(' ').map(n=>n[0]).join('')}</div>
+        <span class="text-sm">${f}</span></a>`).join('');
+  });
+</script>
+</body>
+</html>

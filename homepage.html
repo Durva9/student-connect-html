@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Home - StudentConnect</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <style>
+    .home-grid { display:grid; grid-template-columns:1fr 320px; gap:1.5rem; }
+    @media(max-width:900px){ .home-grid { grid-template-columns:1fr; } .sidebar-col { display:none; } }
+    .post-card { padding:1.5rem; margin-bottom:1rem; }
+    .post-author { display:flex; align-items:center; gap:0.75rem; margin-bottom:0.75rem; }
+    .post-author-name { font-weight:600; font-size:0.875rem; }
+    .post-date { font-size:0.75rem; opacity:0.5; }
+    .post-content { font-size:0.875rem; line-height:1.6; margin-bottom:1rem; }
+    .post-actions { display:flex; gap:1.5rem; border-top:1px solid rgba(255,255,255,0.1); padding-top:1rem; }
+    .create-cta { padding:1.25rem; margin-bottom:1rem; display:flex; align-items:center; gap:1rem; }
+    .cta-input { flex:1; padding:0.75rem 1rem; border-radius:9999px; background:rgba(255,255,255,0.3); border:none; font-family:'Poppins',sans-serif; font-size:0.875rem; cursor:pointer; text-align:left; opacity:0.6; }
+    .cta-input:hover { opacity:0.8; }
+  </style>
+</head>
+<body>
+  <div id="navbarContainer"></div>
+
+  <div class="home-grid" style="max-width:1200px;margin:0 auto;padding:0 1.5rem 2rem;">
+    <main>
+      <div class="glass-card create-cta animate-fade-in">
+        <div class="avatar" style="width:44px;height:44px;font-size:0.875rem;" id="homeavatar">S</div>
+        <a href="create-post.html" class="cta-input">Share something with your peers...</a>
+      </div>
+      <div id="feedContainer"></div>
+    </main>
+
+    <aside class="sidebar-col space-y-4">
+      <div class="glass-card p-6">
+        <h3 class="font-bold mb-4 text-sm">Trending Blogs</h3>
+        <div id="trendingBlogs" class="space-y-3"></div>
+      </div>
+      <div class="glass-card p-6">
+        <h3 class="font-bold mb-4 text-sm">Quick Links</h3>
+        <div class="space-y-3">
+          <a href="create-profile.html" class="nav-link text-sm"><i class="fas fa-user-edit"></i> Edit Profile</a>
+          <a href="write-blog.html" class="nav-link text-sm"><i class="fas fa-pen"></i> Write Blog</a>
+          <a href="faqs.html" class="nav-link text-sm"><i class="fas fa-question-circle"></i> FAQs</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script>
+    document.getElementById('navbarContainer').innerHTML = getNavbarHTML('homepage') + '</div>';
+    seedData();
+
+    const profile = SC.getOne('profile');
+    const av = document.getElementById('homeavatar');
+    if (profile?.avatar) av.innerHTML = `<img src="${profile.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+    else av.textContent = getInitials(profile?.name);
+    initSidebarAvatar();
+
+    function renderFeed() {
+      const posts = SC.get('posts');
+      const container = document.getElementById('feedContainer');
+      if (!posts.length) { container.innerHTML = '<div class="text-center p-12 opacity-50">Your feed is quiet. Create a post to get started!</div>'; return; }
+      container.innerHTML = posts.map(post => `
+        <article class="glass-card post-card animate-fade-in">
+          <div class="post-author">
+            <div class="avatar" style="width:40px;height:40px;font-size:0.75rem;">${getInitials(post.author)}</div>
+            <div>
+              <a href="public-profile.html?name=${encodeURIComponent(post.author)}" class="post-author-name">${post.author}</a>
+              <div class="post-date">${post.date}</div>
+            </div>
+          </div>
+          <p class="post-content">${post.content}</p>
+          ${post.image ? `<img src="${post.image}" style="border-radius:8px;max-height:200px;width:100%;object-fit:cover;margin-bottom:1rem;">` : ''}
+          <div class="post-actions">
+            <button class="action-btn ${post.likedByUser?'liked':''}" onclick="toggleLike(${post.id})">
+              <i class="${post.likedByUser?'fas':'far'} fa-heart"></i> ${post.likes}
+            </button>
+            <a href="view-post.html?id=${post.id}" class="action-btn"><i class="far fa-comment"></i> ${post.comments.length}</a>
+          </div>
+        </article>`).join('');
+    }
+
+    function toggleLike(id) {
+      const posts = SC.get('posts').map(p => p.id === id ? { ...p, likes: p.likedByUser ? p.likes-1 : p.likes+1, likedByUser: !p.likedByUser } : p);
+      SC.set('posts', posts);
+      renderFeed();
+    }
+
+    function renderTrending() {
+      const blogs = SC.get('blogs').slice(0, 3);
+      document.getElementById('trendingBlogs').innerHTML = blogs.map(b => `
+        <a href="read-single-blog.html?id=${b.id}" style="display:block;padding:0.5rem;border-radius:8px;text-decoration:none;color:inherit;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background=''">
+          <div class="font-semibold text-sm">${b.title}</div>
+          <div class="text-xs opacity-50">${b.author} · ${b.readTime}</div>
+        </a>`).join('');
+    }
+
+    renderFeed();
+    renderTrending();
+  </script>
+</body>
+</html>

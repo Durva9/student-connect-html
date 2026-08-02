@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>All Posts - StudentConnect</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <style>
+    .posts-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; }
+    @media(max-width:700px){ .posts-grid { grid-template-columns:1fr; } }
+    .post-card { padding:1.5rem; display:block; color:inherit; text-decoration:none; transition:background 0.2s; }
+    .post-card:hover { background:rgba(255,255,255,0.5); }
+  </style>
+</head>
+<body>
+  <div id="navbarContainer"></div>
+  <div style="max-width:1200px;margin:0 auto;padding:0 1.5rem 2rem;">
+    <div class="flex justify-between items-center mb-8">
+      <h1 class="text-3xl font-bold">All Posts</h1>
+      <a href="create-post.html" class="btn-primary"><i class="fas fa-plus"></i> New Post</a>
+    </div>
+    <div id="postsGrid" class="posts-grid"></div>
+  </div>
+  <script src="js/store.js"></script>
+  <script>
+    document.getElementById('navbarContainer').innerHTML = getNavbarHTML('allposts') + '</div>';
+    seedData(); initSidebarAvatar();
+    const CURRENT_USER = SC.getOne('profile')?.name || 'Student User';
+
+    function render() {
+      const posts = SC.get('posts');
+      const grid = document.getElementById('postsGrid');
+      if (!posts.length) { grid.innerHTML = '<div class="text-center p-12 opacity-50" style="grid-column:1/-1;">No posts yet.</div>'; return; }
+      grid.innerHTML = posts.map(post => `
+        <a href="view-post.html?id=${post.id}" class="glass-card post-card animate-fade-in">
+          <div class="flex items-center gap-3 mb-3">
+            <div class="avatar" style="width:36px;height:36px;font-size:0.75rem;">${getInitials(post.author)}</div>
+            <div class="flex-1">
+              <div class="font-semibold text-sm">${post.author}</div>
+              <div class="text-xs opacity-50">${post.date}</div>
+            </div>
+            ${post.author === CURRENT_USER ? `
+              <div class="flex gap-2" onclick="event.preventDefault()">
+                <a href="edit-post.html?id=${post.id}" onclick="event.stopPropagation()" style="font-size:0.75rem;opacity:0.5;padding:4px;"><i class="fas fa-edit"></i></a>
+                <button onclick="event.stopPropagation();deletePost(${post.id})" style="font-size:0.75rem;color:#ef4444;background:none;border:none;cursor:pointer;padding:4px;"><i class="fas fa-trash"></i></button>
+              </div>` : ''}
+          </div>
+          <p class="text-sm mb-3">${post.content.slice(0,150)}${post.content.length>150?'...':''}</p>
+          ${post.image ? `<img src="${post.image}" style="border-radius:8px;max-height:160px;width:100%;object-fit:cover;margin-bottom:0.75rem;">` : ''}
+          <div class="flex gap-4 text-xs opacity-50">
+            <span><i class="far fa-heart"></i> ${post.likes}</span>
+            <span><i class="far fa-comment"></i> ${post.comments.length}</span>
+          </div>
+        </a>`).join('');
+    }
+
+    function deletePost(id) {
+      if (!confirm('Delete this post?')) return;
+      SC.set('posts', SC.get('posts').filter(p => p.id !== id));
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>

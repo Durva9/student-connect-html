@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>View Post - StudentConnect</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+  <style>
+    .comment-card { padding:1rem; margin-bottom:0.75rem; }
+  </style>
+</head>
+<body>
+  <div id="navbarContainer"></div>
+  <div style="max-width:700px;margin:0 auto;padding:0 1.5rem 2rem;">
+    <a href="all-posts.html" style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.875rem;margin-bottom:1.5rem;opacity:0.7;"><i class="fas fa-arrow-left"></i> Back to Posts</a>
+    <div id="postContainer"></div>
+    <div class="mt-4">
+      <h3 class="font-bold mb-4">Comments</h3>
+      <div id="commentsContainer"></div>
+      <form id="commentForm" class="flex gap-3 mt-4">
+        <input class="glass-input" type="text" id="commentInput" placeholder="Write a comment..."/>
+        <button type="submit" class="btn-primary" style="flex-shrink:0;"><i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+  <script src="js/store.js"></script>
+  <script>
+    document.getElementById('navbarContainer').innerHTML = getNavbarHTML('allposts') + '</div>';
+    seedData(); initSidebarAvatar();
+    const id = Number(new URLSearchParams(location.search).get('id'));
+    const CURRENT_USER = SC.getOne('profile')?.name || 'Student User';
+    let post = SC.get('posts').find(p => p.id === id) || SC.get('posts')[0];
+
+    function render() {
+      if (!post) { document.getElementById('postContainer').innerHTML = '<p class="opacity-50">Post not found.</p>'; return; }
+      document.getElementById('postContainer').innerHTML = `
+        <article class="glass-card p-8 animate-fade-in">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="avatar" style="width:44px;height:44px;font-size:0.875rem;">${getInitials(post.author)}</div>
+            <div class="flex-1">
+              <div class="font-semibold">${post.author}</div>
+              <div class="text-xs opacity-50">${post.date}</div>
+            </div>
+            ${post.author === CURRENT_USER ? `
+              <div class="flex gap-2">
+                <a href="edit-post.html?id=${post.id}" style="font-size:0.75rem;padding:6px 10px;border-radius:8px;" class="btn-secondary"><i class="fas fa-edit"></i></a>
+                <button onclick="deletePost()" class="btn-secondary text-red" style="font-size:0.75rem;padding:6px 10px;"><i class="fas fa-trash"></i></button>
+              </div>` : ''}
+          </div>
+          <p style="line-height:1.7;margin-bottom:1rem;">${post.content}</p>
+          ${post.image ? `<img src="${post.image}" style="border-radius:8px;width:100%;margin-bottom:1rem;">` : ''}
+          <div class="flex gap-4 text-sm border-top" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1rem;">
+            <button class="action-btn ${post.likedByUser?'liked':''}" onclick="toggleLike()">
+              <i class="${post.likedByUser?'fas':'far'} fa-heart"></i> ${post.likes} Likes
+            </button>
+            <span class="action-btn" style="cursor:default;opacity:0.6;"><i class="far fa-comment"></i> ${post.comments.length} Comments</span>
+          </div>
+        </article>`;
+
+      document.getElementById('commentsContainer').innerHTML = post.comments.map((c, i) => `
+        <div class="glass-card-light comment-card">
+          <div class="flex justify-between mb-1">
+            <span class="font-semibold text-sm">${c.author}</span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs opacity-50">${c.date}</span>
+              ${c.author === CURRENT_USER ? `<button onclick="deleteComment(${i})" style="font-size:0.75rem;color:#ef4444;background:none;border:none;cursor:pointer;"><i class="fas fa-trash-alt"></i></button>` : ''}
+            </div>
+          </div>
+          <p class="text-sm">${c.text}</p>
+        </div>`).join('');
+    }
+
+    function toggleLike() {
+      post = { ...post, likes: post.likedByUser ? post.likes-1 : post.likes+1, likedByUser: !post.likedByUser };
+      SC.set('posts', SC.get('posts').map(p => p.id === post.id ? post : p));
+      render();
+    }
+
+    function deletePost() {
+      if (!confirm('Delete this post?')) return;
+      SC.set('posts', SC.get('posts').filter(p => p.id !== post.id));
+      window.location.href = 'all-posts.html';
+    }
+
+    function deleteComment(index) {
+      if (!confirm('Delete this comment?')) return;
+      post.comments.splice(index, 1);
+      SC.set('posts', SC.get('posts').map(p => p.id === post.id ? post : p));
+      render();
+    }
+
+    document.getElementById('commentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const text = document.getElementById('commentInput').value.trim();
+      if (!text) return;
+      post.comments.push({ author: CURRENT_USER, text, date: new Date().toLocaleDateString('en-CA') });
+      SC.set('posts', SC.get('posts').map(p => p.id === post.id ? post : p));
+      document.getElementById('commentInput').value = '';
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

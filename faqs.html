@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FAQs – StudentConnect</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  :root{--primary:#0c45f1;--primary-hover:#2b80ff;--glass:rgba(255,255,255,0.45);--border:rgba(255,255,255,0.25);--shadow:0 8px 32px rgba(31,38,135,0.1);--r:12px;--fg:hsl(215,25%,15%);--muted:hsl(215,15%,45%);}
+  body{font-family:'Poppins',Arial,sans-serif;background:linear-gradient(135deg,#7bc1ed,#bbd1f8) fixed;min-height:100vh;color:var(--fg);-webkit-font-smoothing:antialiased;}
+  .g{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r);box-shadow:var(--shadow);}
+  .page{padding:1rem 2rem;max-width:1280px;margin:0 auto;}
+  @media(max-width:768px){.page{padding:1rem;}}
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:0.75rem;margin-bottom:1.5rem;z-index:30;position:relative;}
+  .logo-btn{width:50px;height:50px;border-radius:50%;overflow:hidden;border:none;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform 0.2s;}
+  .logo-btn:hover{transform:scale(1.05);}
+  .logo-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+  .nav-links{display:flex;align-items:center;gap:4px;}
+  .nav-a{display:inline-flex;align-items:center;gap:8px;padding:0.5rem 0.75rem;border-radius:8px;font-size:0.875rem;text-decoration:none;color:var(--fg);transition:all 0.2s;}
+  .nav-a:hover{background:rgba(255,255,255,0.2);color:var(--primary);}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .nav-search{display:flex;align-items:center;gap:8px;padding:0.5rem 1rem;min-width:180px;opacity:0.65;font-size:0.875rem;text-decoration:none;color:var(--fg);}
+  .nav-icon{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;text-decoration:none;}
+  .nav-icon:hover{background:rgba(255,255,255,0.2);}
+  @media(max-width:640px){.nav-links,.nav-search{display:none;}}
+  .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:40;}
+  .overlay.on{display:block;}
+  .sidebar{position:fixed;top:0;left:0;height:100%;width:250px;z-index:50;background:#fff;box-shadow:4px 0 24px rgba(0,0,0,0.12);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform 0.3s;}
+  .sidebar.on{transform:translateX(0);}
+  .sb-pro{padding:1rem;border-bottom:1px solid #f3f4f6;display:flex;align-items:center;gap:12px;}
+  .sb-av{width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:0.875rem;font-weight:700;text-decoration:none;flex-shrink:0;}
+  .sb-nm{font-size:0.875rem;font-weight:600;color:#1f2937;text-decoration:none;}
+  .sb-a{display:flex;align-items:center;gap:12px;padding:0.625rem 0.75rem;border-radius:8px;font-size:0.875rem;text-decoration:none;color:#374151;transition:all 0.2s;margin-bottom:2px;}
+  .sb-a:hover{background:#f3f4f6;}
+  .sb-a i{width:20px;text-align:center;}
+  .sb-nav{flex:1;padding:0.75rem 0.5rem;}
+  .sb-foot{border-top:1px solid #f3f4f6;padding:0.5rem;}
+  .sb-out{display:flex;align-items:center;gap:12px;padding:0.625rem 0.75rem;border-radius:8px;font-size:0.875rem;color:#ef4444;text-decoration:none;}
+  .sb-out:hover{background:#fef2f2;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+  .anim{animation:fadeIn 0.4s ease-out;}
+  .mw2{max-width:42rem;margin:0 auto;}
+  /* FAQ specific */
+  .faq-item{overflow:hidden;margin-bottom:0.75rem;}
+  .faq-btn{width:100%;padding:1.1rem 1.25rem;display:flex;justify-content:space-between;align-items:center;background:none;border:none;cursor:pointer;font-family:'Poppins',Arial,sans-serif;font-size:0.875rem;font-weight:600;color:var(--fg);text-align:left;gap:1rem;}
+  .faq-btn:hover{opacity:0.8;}
+  .faq-icon{transition:transform 0.25s ease;flex-shrink:0;color:var(--primary);}
+  .faq-btn.open .faq-icon{transform:rotate(180deg);}
+  .faq-body{max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease;padding:0 1.25rem;font-size:0.875rem;line-height:1.75;opacity:0.7;}
+  .faq-body.open{max-height:300px;padding-bottom:1.25rem;}
+  .page-title{font-size:1.875rem;font-weight:800;text-align:center;margin-bottom:2rem;}
+  /* Search filter */
+  .faq-search{position:relative;margin-bottom:1.5rem;}
+  .faq-search i{position:absolute;left:1rem;top:50%;transform:translateY(-50%);opacity:0.4;}
+  .faq-search input{background:rgba(255,255,255,0.5);border:1px solid var(--border);border-radius:8px;padding:0.75rem 0.75rem 0.75rem 2.5rem;width:100%;font-family:'Poppins',Arial,sans-serif;font-size:0.875rem;outline:none;color:var(--fg);}
+  .faq-search input:focus{border-color:var(--primary);background:rgba(255,255,255,0.85);box-shadow:0 0 0 3px rgba(12,69,241,0.1);}
+  .faq-search input::placeholder{color:var(--muted);}
+  .no-results{text-align:center;padding:3rem;opacity:0.5;}
+  .no-results i{font-size:2rem;display:block;margin-bottom:0.75rem;}
+</style>
+</head>
+<body>
+<div class="overlay" id="overlay" onclick="closeSidebar()"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="sb-pro"><a href="userviewprofile.html" class="sb-av">S</a><a href="userviewprofile.html" class="sb-nm">My Profile</a></div>
+  <nav class="sb-nav">
+    <a href="homepage.html" class="sb-a"><i class="fas fa-home"></i> Feed</a>
+    <a href="allposts.html" class="sb-a"><i class="fas fa-stream"></i> All Posts</a>
+    <a href="readblog.html" class="sb-a"><i class="fas fa-blog"></i> Blogs</a>
+    <a href="createpost.html" class="sb-a"><i class="fas fa-plus-circle"></i> Create Post</a>
+    <a href="filter.html" class="sb-a"><i class="fas fa-users"></i> Find Teammate</a>
+    <a href="settings.html" class="sb-a"><i class="fas fa-cog"></i> Settings</a>
+  </nav>
+  <div class="sb-foot"><a href="index.html" class="sb-out"><i class="fas fa-sign-out-alt"></i> Logout</a></div>
+</aside>
+
+<div class="page anim">
+  <nav class="navbar g">
+    <button class="logo-btn" onclick="openSidebar()">
+      <img src="assets/logo_2.jpg" alt="Logo" onerror="this.style.display='none';this.parentElement.innerHTML+='<i class=\'fas fa-graduation-cap\' style=\'font-size:1.5rem;color:var(--primary)\'></i>'"/>
+    </button>
+    <div class="nav-links">
+      <a href="homepage.html" class="nav-a"><i class="fas fa-home"></i> Home</a>
+      <a href="allposts.html" class="nav-a"><i class="fas fa-th-large"></i> Dashboard</a>
+      <a href="readblog.html" class="nav-a"><i class="fas fa-blog"></i> Blogs</a>
+    </div>
+    <div class="nav-right">
+      <a href="search.html" class="nav-search g"><i class="fas fa-search"></i> Search...</a>
+      <a href="chatroom.html" class="nav-icon"><i class="fas fa-comment-dots"></i></a>
+    </div>
+  </nav>
+
+  <div class="mw2">
+    <h1 class="page-title">Frequently Asked Questions</h1>
+    <div class="faq-search">
+      <i class="fas fa-search"></i>
+      <input type="text" id="faqSearch" placeholder="Search questions..." oninput="filterFaqs()"/>
+    </div>
+    <div id="faqList"></div>
+    <div id="noResults" class="no-results" style="display:none;">
+      <i class="fas fa-search"></i>
+      <p style="font-size:0.875rem;">No questions found.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  function openSidebar(){document.getElementById('sidebar').classList.add('on');document.getElementById('overlay').classList.add('on');}
+  function closeSidebar(){document.getElementById('sidebar').classList.remove('on');document.getElementById('overlay').classList.remove('on');}
+
+  const faqs=[
+    {q:'What is StudentConnect?',a:'StudentConnect is a networking platform for students at KJSIT to collaborate, share ideas, and build professional connections.'},
+    {q:'How do I create an account?',a:'Click "Sign Up" on the landing page and fill in your details. You can then create your profile with your interests and skills.'},
+    {q:'Can I write blog posts?',a:'Yes! Navigate to the "Write Blog" section to create and publish blog posts. Your blogs will be visible to all students.'},
+    {q:'How do I search for other students?',a:'Use the Search page to find students by name, major, or interests. You can also use the Advanced Filter for more specific searches.'},
+    {q:'Is my data secure?',a:'Currently, data is stored locally in your browser. We prioritize user privacy and do not share personal information with third parties.'},
+    {q:'Can I edit or delete my posts?',a:'Yes, you can edit or delete your posts. Navigate to any post you created and click the Edit or Delete button to make changes.'},
+    {q:'How do the teammate requests work?',a:'Visit any student\'s public profile and click "Be My Teammate". Write a short description of the project or event, then send the request.'},
+    {q:'How do I contact support?',a:'You can reach out through the About Us page or contact the development team directly via the links provided there.'},
+    {q:'Is StudentConnect available on mobile?',a:'Yes! StudentConnect is fully responsive and works on all devices — phones, tablets, and desktops.'},
+    {q:'How does the chatroom work?',a:'Click the chat icon in the navbar to open the chatroom. Select any student to start a conversation with them directly.'},
+  ];
+
+  let openIdx=null;
+
+  function renderFaqs(list){
+    const container=document.getElementById('faqList');
+    const noRes=document.getElementById('noResults');
+    if(!list.length){container.innerHTML='';noRes.style.display='block';return;}
+    noRes.style.display='none';
+    container.innerHTML=list.map((f,i)=>`
+      <div class="g faq-item">
+        <button class="faq-btn" id="fb${i}" onclick="toggle(${i})">
+          <span>${f.q}</span>
+          <i class="fas fa-chevron-down faq-icon"></i>
+        </button>
+        <div class="faq-body" id="fa${i}">${f.a}</div>
+      </div>`).join('');
+  }
+
+  function toggle(i){
+    const btn=document.getElementById('fb'+i);
+    const body=document.getElementById('fa'+i);
+    const isOpen=btn.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-btn').forEach(b=>b.classList.remove('open'));
+    document.querySelectorAll('.faq-body').forEach(b=>b.classList.remove('open'));
+    if(!isOpen){btn.classList.add('open');body.classList.add('open');}
+  }
+
+  function filterFaqs(){
+    const q=document.getElementById('faqSearch').value.toLowerCase();
+    renderFaqs(!q?faqs:faqs.filter(f=>f.q.toLowerCase().includes(q)||f.a.toLowerCase().includes(q)));
+  }
+
+  renderFaqs(faqs);
+</script>
+</body>
+</html>
